@@ -120,6 +120,17 @@ if (!intro) {
 // ---------- Installing ----------
 const status = $('.status'), elsewhere = $('.elsewhere'), main = $('.offer > .btn'), ua = navigator.userAgent;
 const android = /Android/.test(ua);
+// iPads say they are Macs, but Macs have no touch screen.
+const iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const inSafari = /Version\/.*Safari\//.test(ua);
+const browser = iphone ? 'Safari' : 'Chrome';
+
+// Shows the steps for one kind of phone. The visitor's own phone comes first, and the buttons switch between them.
+function showSteps(kind) {
+  $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === kind));
+  $$('[data-for]').forEach(l => { l.hidden = l.dataset.for !== kind; });
+}
+$$('[data-pick]').forEach(b => b.addEventListener('click', () => showSteps(b.dataset.pick)));
 // Links opened inside WhatsApp, Instagram and similar apps cannot install anything.
 const inChrome = /Chrome\//.test(ua) && !/; wv\)|FBAN|FBAV|Instagram|WhatsApp|SamsungBrowser|OPR\/|EdgA|Firefox/.test(ua);
 let offer = null;
@@ -132,6 +143,13 @@ addEventListener('appinstalled', () => {
   navigator.serviceWorker?.register('../sw.js').catch(() => {});
 });
 
+// Apple does not let a website start the install, so the steps take the button's place.
+if (iphone) {
+  showSteps('iphone');
+  main.hidden = true;
+  status.textContent = inSafari ? 'On iPhone, you add it from the Share menu. Here is how.' : 'Open this page in Safari to install Dayweave.';
+  if (!inSafari) { elsewhere.hidden = false; $('#chrome').hidden = true; }
+}
 if (android && !inChrome) {
   main.hidden = true;
   elsewhere.hidden = false;
@@ -140,7 +158,7 @@ if (android && !inChrome) {
 }
 $('#copy').addEventListener('click', async () => {
   const link = location.origin + location.pathname;
-  try { await navigator.clipboard.writeText(link); status.textContent = 'Link copied. Paste it into Chrome.'; } catch { status.textContent = `Open this in Chrome: ${link}`; }
+  try { await navigator.clipboard.writeText(link); status.textContent = `Link copied. Paste it into ${browser}.`; } catch { status.textContent = `Open this in ${browser}: ${link}`; }
 });
 
 $$('[data-install]').forEach(b => b.addEventListener('click', async () => {
@@ -152,7 +170,7 @@ $$('[data-install]').forEach(b => b.addEventListener('click', async () => {
     status.textContent = outcome === 'accepted' ? 'Installing. Dayweave will appear on your home screen.' : 'Not installed. You can still do it from the ⋮ menu in Chrome.';
     if (outcome === 'accepted') return;
   } else if (!status.textContent) {
-    status.textContent = android ? 'Chrome is not offering the install by itself, so use the ⋮ menu as in step 2.' : 'Open this page in Chrome on your Android phone to install it.';
+    status.textContent = android ? 'Chrome is not offering the install by itself, so use the ⋮ menu as in step 2.' : 'Open this page on your phone to install it.';
   }
   $('#install').scrollIntoView();
   $('#install').focus({ preventScroll: true });

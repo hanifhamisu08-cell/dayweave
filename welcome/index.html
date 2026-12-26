@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Dayweave: weave your day together</title>
-<meta name="description" content="A calm daily planner for your tasks, timetable and routines. Install it on Android straight from this page.">
+<meta name="description" content="A calm daily planner for your tasks, timetable and routines. Install it on Android or iPhone straight from this page.">
 <meta property="og:title" content="Dayweave: weave your day together">
-<meta property="og:description" content="A calm daily planner for your tasks, timetable and routines. Install it on Android straight from this page.">
+<meta property="og:description" content="A calm daily planner for your tasks, timetable and routines. Install it on Android or iPhone straight from this page.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <!-- The app's own manifest, so Install on this page installs the app itself. -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Dayweave">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preload" href="../fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -32,7 +33,7 @@
       <h1>Weave your day together.</h1>
       <p>A calm daily planner for your tasks, timetable and routines.</p>
       <button class="btn" data-install>Install Dayweave</button>
-      <small>For Android. No Play Store needed.</small>
+      <small>For Android and iPhone. No app store needed.</small>
     </div>
 
     <div class="caps">
@@ -110,13 +111,19 @@
       <div class="elsewhere" hidden><a class="btn dark" id="chrome">Open in Chrome</a><button class="btn line" id="copy">Copy the link</button></div>
     </div>
     <div class="how">
-      <ol>
+      <div class="pick" role="group" aria-label="Your phone"><button data-pick="android" aria-pressed="true">Android</button><button data-pick="iphone" aria-pressed="false">iPhone</button></div>
+      <ol data-for="android">
         <li><h3>Open this page in Chrome</h3><p>If the link opened inside another app, such as WhatsApp, move to Chrome first.</p></li>
-        <li id="step-install"><h3>Tap Install Dayweave</h3><p>If nothing pops up, open Chrome's ⋮ menu, tap Add to home screen, then Install. Don't choose Create shortcut.</p></li>
+        <li><h3>Tap Install Dayweave</h3><p>If nothing pops up, open Chrome's ⋮ menu, tap Add to home screen, then Install. Don't choose Create shortcut.</p></li>
+        <li><h3>Open it from your home screen</h3><p>Do this once while you're online, so it's ready for when you're not.</p></li>
+      </ol>
+      <ol data-for="iphone" hidden>
+        <li><h3>Open this page in Safari</h3><p>If the link opened inside another app, copy it and paste it into Safari.</p></li>
+        <li><h3>Tap Share, then Add to Home Screen</h3><p>Share is the square with an arrow pointing up <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500l4-3.500 4 3.500M8 10H5.500v11h13V10H16"/></svg>. If you can't see it, tap the ••• button first.</p></li>
+        <li><h3>Turn on Open as Web App, then tap Add</h3><p>Some iPhones don't show that switch. If yours doesn't, just tap Add.</p></li>
         <li><h3>Open it from your home screen</h3><p>Do this once while you're online, so it's ready for when you're not.</p></li>
       </ol>
       <p class="note">Reminders only ring while Dayweave is open.</p>
-      <p class="note">On iPhone, open this page in Safari, tap Share, then Add to Home Screen.</p>
     </div>
   </div>
 </section>

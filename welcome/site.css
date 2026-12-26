@@ -102,7 +102,12 @@ header.over{color:#fff}
 .offer h2{margin:26px 0 14px}
 .offer>.btn{margin-top:26px}
 .status{font-weight:600}.status:not(:empty){margin-top:16px}
-.elsewhere{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.elsewhere[hidden],.btn[hidden]{display:none}
+.elsewhere{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}[hidden]{display:none!important}
+/* Android or iPhone steps */
+.pick{display:inline-flex;gap:4px;padding:4px;margin-bottom:32px;border-radius:26px;background:rgb(28 28 30/.12)}
+.pick button{min-height:44px;padding:0 24px;border:0;border-radius:22px;background:none;color:var(--ink);font:600 1.0625rem/1 Urbanist,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+ol svg{vertical-align:-4px}
 ol{counter-reset:s;display:grid;gap:28px}
 ol li{counter-increment:s;position:relative;padding-left:58px}
 ol li::before{content:counter(s);position:absolute;left:0;top:-5px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:600}
