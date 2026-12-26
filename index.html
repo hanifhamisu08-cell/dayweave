@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dayweave</title>
+<meta name="description" content="A calm daily planner for your tasks, timetable and routines.">
+<meta name="theme-color" content="#1c1c1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="js/splash.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+<svg viewBox="215 290 830 615" fill="none" stroke="#fff" stroke-width="46">
+<mask id="s-mask" maskUnits="userSpaceOnUse" x="200" y="540" width="860" height="320"><path class="s-draw s-weave" pathLength="1" stroke-width="124" d="M243 800C225 700 290 655 352 655C480 655 620 780 782 780C900 780 1010 735 1010 680C1010 630 965 611 920 611"/></mask>
+<g class="s-cal"><path d="M432 386.5H410.5a66 66 0 0 0-66 66V798a66 66 0 0 0 66 66H842a66 66 0 0 0 66-66V452.5a66 66 0 0 0-66-66H825M531 386.5H725"/><path stroke-width="57" stroke-linecap="round" d="M481.5 335.5V414.5M774.5 335.5V414.5"/></g>
+<path class="s-draw s-tick" pathLength="1" stroke-width="51" stroke-linecap="round" stroke-linejoin="round" d="M534.5 576.5L611 649L738 521"/>
+<g mask="url(#s-mask)"><path fill="#111" stroke="#111" stroke-width="20" d="M247 769C236.4 757.3 235 738.8 235 731C235 675.6 284.8 616 352 616C479.5 616 618.1 744.8 785 744.8C896.1 744.8 978.1 693.6 998.5 668C975.8 650.3 965 648.3 931 641L931 581C976.2 589.4 1023 607.6 1023 672C1023 786.2 834.1 814.5 778 814.5C628.5 814.5 485.7 695 352 695C289.8 695 240.5 722.9 247 769z"/><path d="M344.5 560V622M908 560V700"/><path fill="#36cff2" stroke="none" d="M247 769C236.4 757.3 235 738.8 235 731C235 675.6 284.8 616 352 616C479.5 616 618.1 744.8 785 744.8C896.1 744.8 978.1 693.6 998.5 668C975.8 650.3 965 648.3 931 641L931 581C976.2 589.4 1023 607.6 1023 672C1023 786.2 834.1 814.5 778 814.5C628.5 814.5 485.7 695 352 695C289.8 695 240.5 722.9 247 769z"/></g>
+</svg>
+<b>Dayweave</b>
+<p><span>Your tasks</span><span>Your timetable</span><span>Your routines</span><span>Weave your day together.</span></p>
+<i></i>
+</div>
+<main id="view"></main>
+<div id="fabs"></div>
+<nav id="nav" aria-label="Main"></nav>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<dialog id="tour" aria-labelledby="tour-title"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Dayweave needs JavaScript to run.</noscript>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dayweave: weave your day together</title>
+<meta name="description" content="A calm daily planner for your tasks, timetable and routines. Install it on Android straight from this page.">
+<meta property="og:title" content="Dayweave: weave your day together">
+<meta property="og:description" content="A calm daily planner for your tasks, timetable and routines. Install it on Android straight from this page.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<!-- The app's own manifest, so Install on this page installs the app itself. -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preload" href="../fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#details">Skip to the details</a>
+<header id="top">
+  <a class="brand" href="#start"><img src="../icons/icon.svg" alt="" width="36" height="36">Dayweave</a>
+  <button class="btn small" data-install>Install</button>
+</header>
+
+<main>
+<section class="track" id="start" aria-label="What Dayweave does">
+  <div class="stage">
+    <div class="hero-text">
+      <h1>Weave your day together.</h1>
+      <p>A calm daily planner for your tasks, timetable and routines.</p>
+      <button class="btn" data-install>Install Dayweave</button>
+      <small>For Android. No Play Store needed.</small>
+    </div>
+
+    <div class="caps">
+      <div class="cap"><h2>Plan it.</h2><p>Put your classes, work and free time on the days they happen.</p></div>
+      <div class="cap"><h2>See it.</h2><p>Home shows one picture: the thing to do now.</p></div>
+      <div class="cap"><h2>Finish it.</h2><p>Tap the circle and the next thing appears, until the day is done.</p></div>
+    </div>
+
+    <div class="spot" aria-hidden="true">
+      <svg class="ribbon behind" viewBox="0 0 390 844"><linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="500"><stop stop-color="#1fa6c6"/><stop offset="1" stop-color="#36cff2"/></linearGradient><path pathLength="1" d="M-900 60C-560 60 -330 330 -60 330C150 330 260 210 440 240C590 265 590 470 440 520L428 524"/></svg>
+      <div class="phone">
+        <div class="face back"><span class="lens"><i></i><i></i></span><img src="../icons/icon.svg" alt=""></div>
+        <div class="face front">
+          <div class="screen"><img src="img/timetable.webp" alt=""><b>7:05</b></div>
+          <div class="screen"><img src="img/home-study.webp" alt=""><b>19:05</b></div>
+          <div class="screen"><img src="img/home-done.webp" alt=""><b>20:50</b></div>
+          <i class="hole"></i>
+        </div>
+      </div>
+      <svg class="ribbon before" viewBox="0 0 390 844"><path pathLength="1" d="M440 520C300 567 160 520 0 590C-190 673 -420 900 -900 860"/></svg>
+    </div>
+
+    <div class="photo"><img src="../images/study.webp" alt="" width="900" height="1125"><p><span>19:00</span>Review lecture notes</p></div>
+    <div class="photo"><img src="../images/done.webp" alt="" width="900" height="1125"><p><span>20:50</span>Nothing left to do</p></div>
+  </div>
+</section>
+
+<section class="wrap kinds" id="details">
+  <h2>Study days, gym days, slow days.</h2>
+  <div class="cards">
+    <article><img src="../images/reading.webp" alt="An open book in front of library shelves" width="900" height="1125" loading="lazy"><h3>Study</h3><p>Give it an hour or a whole afternoon.</p></article>
+    <article><img src="../images/stretch.webp" alt="Someone stretching beside the water at sunset" width="900" height="1125" loading="lazy"><h3>Exercise</h3><p>Pick the days you train. It comes back every week.</p></article>
+    <article><img src="../images/free.webp" alt="A pair of black headphones" width="900" height="1125" loading="lazy"><h3>Free time</h3><p>Rest gets a place in the plan too.</p></article>
+  </div>
+</section>
+
+<section class="wrap rows">
+  <div class="row">
+    <div class="say"><h2>Your week, laid out.</h2><p>Set a class once and it repeats every week. Look at a single day, or see all seven together.</p></div>
+    <div class="panel violet"><div class="device"><img src="img/timetable.webp" alt="The Dayweave timetable, with a database class from 9:00 to 11:00 and lunch at 13:00" width="780" height="1688" loading="lazy"><b aria-hidden="true">7:05</b><i class="hole"></i></div></div>
+  </div>
+  <div class="row flip">
+    <div class="say"><h2>Small wins, counted.</h2><p>Tick off tasks, count your glasses of water and watch the week fill up. Anything unfinished can come with you to today.</p></div>
+    <div class="panel pink"><div class="device"><img src="img/tasks.webp" alt="The Dayweave task list, with this week's progress at the top" width="780" height="1688" loading="lazy"><b aria-hidden="true">19:05</b><i class="hole"></i></div></div>
+  </div>
+</section>
+
+<section class="weavy">
+  <div class="wrap">
+    <div class="meet">
+      <img src="../images/weavy-wave.webp" alt="Weavy, a smiling calendar with a blue ribbon for arms, waving" width="420" height="345" loading="lazy">
+      <div><h2>Hi, I'm Weavy.</h2><p>I'll show you around the first time you open Dayweave. It's quick, and you can skip it.</p></div>
+    </div>
+    <ul class="deck">
+      <li><img src="../images/weavy-point.webp" alt="" width="355" height="310" loading="lazy"><div><h3>This picture shows what to do now.</h3><p>Tap the circle when you finish.</p></div></li>
+      <li><img src="../images/weavy-thumb.webp" alt="" width="337" height="311" loading="lazy"><div><h3>Tap + to add a task.</h3></div></li>
+      <li><img src="../images/weavy-cheer.webp" alt="" width="353" height="316" loading="lazy"><div><h3>You're ready!</h3></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap facts">
+  <div><h2>Works without internet.</h2><p>Open it once while you're online. After that it opens anywhere.</p></div>
+  <div><h2>Your plans stay on your phone.</h2><p>There's no account to make. Everything is saved on your device, and you can make a backup from Settings.</p></div>
+</section>
+
+<section class="install" id="install" tabindex="-1" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="offer">
+      <img src="../icons/icon.svg" alt="" width="104" height="104">
+      <h2 id="install-title">Install Dayweave.</h2>
+      <p>It goes on your home screen and opens in its own window, like any other app.</p>
+      <button class="btn dark" data-install>Install Dayweave</button>
+      <p class="status" role="status"></p>
+      <div class="elsewhere" hidden><a class="btn dark" id="chrome">Open in Chrome</a><button class="btn line" id="copy">Copy the link</button></div>
+    </div>
+    <div class="how">
+      <ol>
+        <li><h3>Open this page in Chrome</h3><p>If the link opened inside another app, such as WhatsApp, move to Chrome first.</p></li>
+        <li id="step-install"><h3>Tap Install Dayweave</h3><p>If nothing pops up, open Chrome's ⋮ menu, tap Add to home screen, then Install. Don't choose Create shortcut.</p></li>
+        <li><h3>Open it from your home screen</h3><p>Do this once while you're online, so it's ready for when you're not.</p></li>
+      </ol>
+      <p class="note">Reminders only ring while Dayweave is open.</p>
+      <p class="note">On iPhone, open this page in Safari, tap Share, then Add to Home Screen.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><a class="brand" href="#start"><img src="../icons/icon.svg" alt="" width="36" height="36">Dayweave</a><p>Photos from Unsplash.</p></footer>
+</body>
+</html>
