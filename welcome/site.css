@@ -114,6 +114,21 @@ ol li::before{content:counter(s);position:absolute;left:0;top:-5px;width:40px;he
 ol p{margin-top:4px}
 .note{margin-top:14px;font-size:1rem}ol+.note{margin-top:36px;padding-top:24px;border-top:2px solid rgb(28 28 30/.18)}
 
+/* Help while Chrome gets ready to install */
+#helper{width:min(100% - 24px,440px);max-height:calc(100dvh - 24px);margin:auto auto 12px;padding:28px 24px 24px;border:0;border-radius:32px;background:#fff;color:var(--ink);overflow:auto}
+#helper::backdrop{background:rgb(0 0 0/.55)}
+#helper h2{font-size:2rem;padding-right:48px}#helper h2+p{margin-top:10px}
+#helper h3{font-size:1.1875rem}
+.shut{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#f3f3f8;color:var(--ink);font:600 1rem/1 system-ui,sans-serif;cursor:pointer}
+.bar{height:8px;margin-top:20px;border-radius:4px;background:#e9e9f0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--cyan);transform-origin:0 0;transform:scaleX(var(--p,0));transition:transform 1s linear}
+#helper>.btn{width:100%;margin-top:20px}
+.by-menu{margin-top:24px;padding-top:20px;border-top:2px solid #e9e9f0}
+.by-menu ol{gap:14px;margin-top:14px}.by-menu ol li{padding-left:42px;color:var(--dim);line-height:1.4}.by-menu b{color:var(--ink);font-weight:700}
+.by-menu ol li::before{width:28px;height:28px;top:-1px;font-size:.9375rem}
+.stuck{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.stuck .btn{min-height:48px;padding:0 20px;font-size:1rem}.stuck p{font-size:1rem;line-height:1.4}
+@media (min-width:700px){#helper{margin:auto}}
+
 footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
 footer p{font-size:1rem}
 

@@ -114,8 +114,8 @@
       <div class="pick" role="group" aria-label="Your phone"><button data-pick="android" aria-pressed="true">Android</button><button data-pick="iphone" aria-pressed="false">iPhone</button></div>
       <ol data-for="android">
         <li><h3>Open this page in Chrome</h3><p>If the link opened inside another app, such as WhatsApp, move to Chrome first.</p></li>
-        <li><h3>Tap Install Dayweave</h3><p>If nothing pops up, open Chrome's ⋮ menu, tap Add to home screen, then Install. Don't choose Create shortcut.</p></li>
-        <li><h3>Open it from your home screen</h3><p>Do this once while you're online, so it's ready for when you're not.</p></li>
+        <li><h3>Tap Install Dayweave</h3><p>Chrome may make you wait about 30 seconds first. To skip the wait, tap ⋮ at the top of Chrome, then Install and create shortcut, then Install. Older phones say Add to Home screen.</p></li>
+        <li><h3>Open it from your home screen</h3><p>Not there? Swipe up to see all your apps and search for Dayweave. Open it once while you're online.</p></li>
       </ol>
       <ol data-for="iphone" hidden>
         <li><h3>Open this page in Safari</h3><p>If the link opened inside another app, copy it and paste it into Safari.</p></li>
@@ -128,6 +128,22 @@
   </div>
 </section>
 </main>
+
+<dialog id="helper" aria-labelledby="helper-title">
+  <button class="shut" id="helper-shut" aria-label="Close">✕</button>
+  <div aria-live="polite"><h2 id="helper-title"></h2><p id="helper-text"></p></div>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <button class="btn" id="helper-go">Install now</button>
+  <div class="by-menu">
+    <h3>Install from Chrome's menu</h3>
+    <ol>
+      <li>Tap <b>⋮</b> at the top right. If you see <b>Open in Chrome</b>, tap that first, then ⋮ again.</li>
+      <li>Tap <b>Install and create shortcut</b>. Older phones say <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      <li>Tap <b>Install</b>, not Create shortcut.</li>
+    </ol>
+  </div>
+  <div class="stuck"><a class="btn line" id="helper-chrome">Open in Chrome</a><button class="btn line" id="helper-copy">Copy phone details</button><p>Still stuck? Send the details to whoever gave you this link. They only say which browser and Android version you have.</p></div>
+</dialog>
 
 <footer class="wrap"><a class="brand" href="#start"><img src="../icons/icon.svg" alt="" width="36" height="36">Dayweave</a><p>Photos from Unsplash.</p></footer>
 </body>

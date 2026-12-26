@@ -135,13 +135,50 @@ $$('[data-pick]').forEach(b => b.addEventListener('click', () => showSteps(b.dat
 const inChrome = /Chrome\//.test(ua) && !/; wv\)|FBAN|FBAV|Instagram|WhatsApp|SamsungBrowser|OPR\/|EdgA|Firefox/.test(ua);
 let offer = null;
 
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; status.textContent = ''; });
+// Chrome on Android only allows the install after a tap and about 30 seconds on the page.
+// Someone who taps Install sooner gets this box, which counts down and then offers the button.
+const helper = $('#helper'), WAIT = 30, GIVE_UP = 45;
+const FIND = 'Look on your home screen. If it is not there, swipe up to see all your apps and search for Dayweave.';
+let seconds = 0, state = 'waiting';
+function drawHelper() {
+  const now = state !== 'waiting' ? state : offer ? 'ready' : seconds < GIVE_UP ? 'waiting' : 'late';
+  const [title, text] = {
+    waiting: ['Almost ready.', 'Chrome only allows installing after about 30 seconds on a page. Keep this open and the button will appear.'],
+    ready: ['Ready to install.', 'Tap the button, then tap Install when Chrome asks.'],
+    late: ["Use Chrome's menu.", 'Chrome has not offered the install here, but its menu can do it.'],
+    installing: ['Installing.', `This can take a minute. ${FIND}`],
+    installed: ['Dayweave is installed.', FIND],
+    declined: ['Not installed yet.', "You can still do it from Chrome's menu."],
+  }[now];
+  if ($('#helper-title').textContent !== title) { $('#helper-title').textContent = title; $('#helper-text').textContent = text; }
+  $('.bar').hidden = now !== 'waiting';
+  $('.bar').style.setProperty('--p', Math.min(1, seconds / WAIT));
+  $('#helper-go').hidden = now !== 'ready';
+  $('.by-menu').hidden = !['waiting', 'late', 'declined'].includes(now);
+  $('.stuck').hidden = !['late', 'declined'].includes(now);
+}
+function openHelper(next) { state = next; drawHelper(); if (!helper.open) helper.showModal(); }
+setInterval(() => { if (document.visibilityState === 'visible') { seconds++; if (helper.open) drawHelper(); } }, 1000);
+$('#helper-shut').addEventListener('click', () => helper.close());
+$('#helper-go').addEventListener('click', install);
+$('#helper-copy').addEventListener('click', async e => {
+  const chrome = /Chrome\/[\d.]+/.exec(ua)?.[0] ?? 'no Chrome', system = /Android [\d.]+/.exec(ua)?.[0] ?? '';
+  const details = `Dayweave install: ${chrome}, ${system}, ${seconds}s on page, offered: ${offer ? 'yes' : 'no'}, from an app: ${document.referrer.startsWith('android-app:') ? 'yes' : 'no'}. ${ua}`;
+  try { await navigator.clipboard.writeText(details); e.target.textContent = 'Copied'; } catch { $('#helper-text').textContent = details; }
+});
+
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; status.textContent = ''; if (helper.open) drawHelper(); });
 addEventListener('appinstalled', () => {
   offer = null;
   status.textContent = 'Dayweave is installed. Open it from your home screen.';
+  if (android) openHelper('installed');
   // Saves the app for offline use straight away.
   navigator.serviceWorker?.register('../sw.js').catch(() => {});
 });
+
+// Opens this page in the full Chrome app, for links that opened inside another app.
+const toChrome = `intent://${location.host}${location.pathname}#Intent;scheme=${location.protocol.slice(0, -1)};package=com.android.chrome;end`;
+$('#chrome').href = $('#helper-chrome').href = toChrome;
 
 // Apple does not let a website start the install, so the steps take the button's place.
 if (iphone) {
@@ -154,24 +191,27 @@ if (android && !inChrome) {
   main.hidden = true;
   elsewhere.hidden = false;
   status.textContent = 'You need Chrome to install Dayweave.';
-  $('#chrome').href = `intent://${location.host}${location.pathname}#Intent;scheme=${location.protocol.slice(0, -1)};package=com.android.chrome;end`;
 }
 $('#copy').addEventListener('click', async () => {
   const link = location.origin + location.pathname;
   try { await navigator.clipboard.writeText(link); status.textContent = `Link copied. Paste it into ${browser}.`; } catch { status.textContent = `Open this in ${browser}: ${link}`; }
 });
 
-$$('[data-install]').forEach(b => b.addEventListener('click', async () => {
+async function install() {
   if (offer) {
     const o = offer;
     offer = null; // Chrome lets each offer be used once
     o.prompt();
-    const { outcome } = await o.userChoice;
-    status.textContent = outcome === 'accepted' ? 'Installing. Dayweave will appear on your home screen.' : 'Not installed. You can still do it from the ⋮ menu in Chrome.';
-    if (outcome === 'accepted') return;
+    const { outcome } = await o.userChoice, yes = outcome === 'accepted';
+    status.textContent = yes ? 'Installing. Dayweave will appear on your home screen.' : 'Not installed. You can still do it from the ⋮ menu in Chrome.';
+    if (android) return state === 'installed' ? undefined : openHelper(yes ? 'installing' : 'declined');
+    if (yes) return;
+  } else if (android && inChrome) {
+    return openHelper('waiting');
   } else if (!status.textContent) {
-    status.textContent = android ? 'Chrome is not offering the install by itself, so use the ⋮ menu as in step 2.' : 'Open this page on your phone to install it.';
+    status.textContent = 'Open this page on your phone to install it.';
   }
   $('#install').scrollIntoView();
   $('#install').focus({ preventScroll: true });
-}));
+}
+$$('[data-install]').forEach(b => b.addEventListener('click', install));
