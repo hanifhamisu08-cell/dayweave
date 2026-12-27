@@ -192,6 +192,17 @@ export function cleanBlock(raw) {
   if (!title || !isId(r.id) || !(date || days.length) || !isTime(r.start) || !isTime(r.end) || r.end <= r.start) return null;
   return { id: r.id, title, label: Object.hasOwn(LABELS, r.label) ? r.label : '', date, days: date ? [] : days, start: r.start, end: r.end, color: pick(r.color, COLORS) };
 }
+// A backup file can come from anyone, so one that is far bigger than a real plan is refused before it can freeze the app.
+export const MAX_BACKUP = 5e6;
+export function readBackup(json) {
+  const big = { state: null, problem: 'That backup is too big to open.' }, wrong = { state: null, problem: 'That file is not a Dayweave backup.' };
+  if (json.length > MAX_BACKUP) return big;
+  let raw;
+  try { raw = JSON.parse(json); } catch { return wrong; }
+  if (raw?.tasks?.length > 5000 || raw?.blocks?.length > 1000) return big;
+  const state = cleanState(raw);
+  return state ? { state, problem: '' } : wrong;
+}
 export function cleanState(raw) {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.tasks) || !Array.isArray(raw.blocks)) return null;
   const s = obj(raw.settings), d = DEFAULT_SETTINGS;

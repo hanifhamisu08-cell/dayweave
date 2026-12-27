@@ -1,11 +1,13 @@
 import * as L from './logic.js';
-import { load, save, onOtherTab } from './store.js';
+import { load, save, forget, onOtherTab } from './store.js';
 import { icon } from './icons.js';
 import { taskForm, blockForm, nameForm, readTask, readBlock, premiumInfo, confirmBox, head } from './dialogs.js';
 import { quoteFor } from './quotes.js';
 import { pictureFor, photo, drawing } from './pictures.js';
 import { sampleDay } from './sample.js';
 import { startTour, nextStep, endTour } from './tour.js';
+
+if (window.FRAMED) throw new Error('Dayweave does not run when shown inside another website.');
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -59,7 +61,7 @@ function weekStrip() {
 // The dot stays until the bell has been opened for what is in it.
 const SEEN = 'dayweave:seen';
 let seen = [];
-try { seen = JSON.parse(localStorage.getItem(SEEN)) || []; } catch { /* nothing seen yet */ }
+try { const s = JSON.parse(localStorage.getItem(SEEN)); if (Array.isArray(s)) seen = s; } catch { /* nothing seen yet */ }
 const alerts = () => L.notices(state, today, nowMin());
 function bell() {
   const fresh = alerts().filter(n => !seen.includes(n.key)).length;
@@ -338,7 +340,7 @@ function render() {
 }
 function route() {
   const k = location.hash.slice(1);
-  view = VIEWS[k] ? k : 'home';
+  view = Object.hasOwn(VIEWS, k) ? k : 'home';
   render();
   scrollTo(0, 0);
 }
@@ -487,7 +489,7 @@ const actions = {
   },
   import: () => $('#file').click(),
   wipe: () => ask({ title: 'Delete everything?', text: 'This removes all your tasks, routines, timetable and settings from this device.', yes: 'Delete everything', danger: true },
-    () => { date = today; commit(L.emptyState(), 'Deleted everything'); }),
+    () => { date = today; seen = []; forget(); commit(L.emptyState(), 'Deleted everything'); }),
 };
 document.addEventListener('click', ev => {
   if (ev.target.id === 'dialog' || ev.target.closest('#dialog a')) closeDialog();
@@ -515,10 +517,14 @@ document.addEventListener('change', async ev => {
     return;
   }
   if (el.id === 'file' && el.files[0]) {
-    let next = null;
-    try { next = L.cleanState(JSON.parse(await el.files[0].text())); } catch { /* reported below */ }
+    const file = el.files[0];
+    let next = null, problem = 'That backup is too big to open.';
+    // The size is checked first, so a huge file is never read.
+    if (file.size <= L.MAX_BACKUP) {
+      try { ({ state: next, problem } = L.readBackup(await file.text())); } catch { problem = 'That file could not be read.'; }
+    }
     el.value = '';
-    if (!next) return toast('That file is not a Dayweave backup.');
+    if (!next) return toast(problem);
     return ask({ title: 'Restore this backup?', text: `It has ${plural(next.tasks.length, 'task')} and ${plural(next.blocks.length, 'timetable block')}. It replaces what is here now.`, yes: 'Restore backup' },
       () => commit(next, 'Restored your backup'));
   }
