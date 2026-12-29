@@ -13,6 +13,9 @@
 <!-- The app's own manifest, so Install on this page installs the app itself. -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
+<!-- iPhone: draw behind the clock and battery, so the app fills the whole screen. Read when the app is added to the home screen. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dayweave">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preload" href="../fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
@@ -116,7 +119,7 @@
       <ol data-for="android">
         <li><h3>Open this page in Chrome</h3><p>If the link opened inside another app, such as WhatsApp, move to Chrome first.</p></li>
         <li><h3>Tap Install Dayweave</h3><p>Chrome may make you wait about 30 seconds first. To skip the wait, tap ⋮ at the top of Chrome, then Install and create shortcut, then Install. Older phones say Add to Home screen.</p></li>
-        <li><h3>Open it from your home screen</h3><p>Not there? Swipe up to see all your apps and search for Dayweave. Open it once while you're online.</p></li>
+        <li><h3>Wait a few minutes, then open it</h3><p>Your phone builds the app after you tap Install, so stay online. Then look on your home screen, or swipe up and search for Dayweave. Open it once while you're online.</p></li>
       </ol>
       <ol data-for="iphone" hidden>
         <li><h3>Open this page in Safari</h3><p>If the link opened inside another app, copy it and paste it into Safari.</p></li>
@@ -141,6 +144,15 @@
       <li>Tap <b>⋮</b> at the top right. If you see <b>Open in Chrome</b>, tap that first, then ⋮ again.</li>
       <li>Tap <b>Install and create shortcut</b>. Older phones say <b>Add to Home screen</b> or <b>Install app</b>.</li>
       <li>Tap <b>Install</b>, not Create shortcut.</li>
+    </ol>
+  </div>
+  <div class="by-menu missing" hidden>
+    <h3>Try these, then install again</h3>
+    <ol>
+      <li>Swipe up to see all your apps and search for <b>Dayweave</b>.</li>
+      <li>Open the <b>Play Store</b> and check that you're signed in. Android needs Google's services to finish installing, even though Dayweave isn't in the store.</li>
+      <li>Update <b>Chrome</b> and <b>Google Play services</b>, and check that your phone has free space.</li>
+      <li>Restart your phone, open this page in Chrome and install again.</li>
     </ol>
   </div>
   <div class="stuck"><a class="btn line" id="helper-chrome">Open in Chrome</a><button class="btn line" id="helper-copy">Copy phone details</button><p>Still stuck? Send the details to whoever gave you this link. They only say which browser and Android version you have.</p></div>

@@ -13,5 +13,6 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "related_applications": [{ "platform": "webapp", "url": "https://hanifhamisu08-cell.github.io/dayweave/manifest.webmanifest" }],
   "shortcuts": [{ "name": "Timetable", "url": "./#timetable" }, { "name": "Tasks", "url": "./#tasks" }]
 }

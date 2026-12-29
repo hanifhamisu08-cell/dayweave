@@ -28,6 +28,9 @@ button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulati
 .col-w{max-width:var(--col);margin:0 auto}
 #view{min-height:100dvh;display:flex;flex-direction:column}
 
+/* Some iPhones measure an installed app too short at first and leave a strip at the bottom. 100vh is the whole screen there. */
+@media (display-mode:standalone){body,#view{min-height:100vh}}
+
 /* Keeps the clock and battery readable when the list scrolls under them */
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);background:var(--head);z-index:4;transition:opacity .2s}
 [data-view=home]:not(.past,.out)::before{opacity:0}

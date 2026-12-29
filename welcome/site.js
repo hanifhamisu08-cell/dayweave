@@ -146,7 +146,8 @@ function drawHelper() {
     waiting: ['Almost ready.', 'Chrome only allows installing after about 30 seconds on a page. Keep this open and the button will appear.'],
     ready: ['Ready to install.', 'Tap the button, then tap Install when Chrome asks.'],
     late: ["Use Chrome's menu.", 'Chrome has not offered the install here, but its menu can do it.'],
-    installing: ['Installing.', `This can take a minute. ${FIND}`],
+    installing: ['Your phone is installing it.', `This can take a few minutes. Stay online. ${FIND}`],
+    missing: ['Is Dayweave there yet?', "This page can't see it on your phone. Sometimes Android accepts the install but doesn't finish it."],
     installed: ['Dayweave is installed.', FIND],
     declined: ['Not installed yet.', "You can still do it from Chrome's menu."],
   }[now];
@@ -155,23 +156,44 @@ function drawHelper() {
   $('.bar').style.setProperty('--p', Math.min(1, seconds / WAIT));
   $('#helper-go').hidden = now !== 'ready';
   $('.by-menu').hidden = !['waiting', 'late', 'declined'].includes(now);
-  $('.stuck').hidden = !['late', 'declined'].includes(now);
+  $('.missing').hidden = now !== 'missing';
+  $('.stuck').hidden = !['late', 'declined', 'missing'].includes(now);
 }
 function openHelper(next) { state = next; drawHelper(); if (!helper.open) helper.showModal(); }
+
+// Chrome says "installed" as soon as someone accepts, but Android builds the app after that and can fail without a word.
+// So this asks the phone whether Dayweave is really there, and helps if it still is not after a few minutes.
+const LOOK_EVERY = 5000, LOOK_FOR = 180000;
+let looking = false;
+async function isThere() { try { return (await navigator.getInstalledRelatedApps()).length > 0; } catch { return false; } }
+async function watchInstall() {
+  status.textContent = 'Installing. This can take a few minutes.';
+  if (!android) return;
+  openHelper('installing');
+  if (looking) return;
+  looking = true;
+  const until = Date.now() + LOOK_FOR;
+  let there = await isThere();
+  while (!there && Date.now() < until) { await new Promise(r => setTimeout(r, LOOK_EVERY)); there = await isThere(); }
+  looking = false;
+  status.textContent = there ? 'Dayweave is installed. Open it from your home screen.' : 'Not on your phone yet? Tap Install Dayweave for help.';
+  state = there ? 'installed' : 'missing';
+  drawHelper();
+}
 setInterval(() => { if (document.visibilityState === 'visible') { seconds++; if (helper.open) drawHelper(); } }, 1000);
 $('#helper-shut').addEventListener('click', () => helper.close());
 $('#helper-go').addEventListener('click', install);
 $('#helper-copy').addEventListener('click', async e => {
   const chrome = /Chrome\/[\d.]+/.exec(ua)?.[0] ?? 'no Chrome', system = /Android [\d.]+/.exec(ua)?.[0] ?? '';
-  const details = `Dayweave install: ${chrome}, ${system}, ${seconds}s on page, offered: ${offer ? 'yes' : 'no'}, from an app: ${document.referrer.startsWith('android-app:') ? 'yes' : 'no'}. ${ua}`;
+  const details = `Dayweave install: ${chrome}, ${system}, ${seconds}s on page, offered: ${offer ? 'yes' : 'no'}, step: ${state}, from an app: ${document.referrer.startsWith('android-app:') ? 'yes' : 'no'}. ${ua}`;
   try { await navigator.clipboard.writeText(details); e.target.textContent = 'Copied'; } catch { $('#helper-text').textContent = details; }
 });
 
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; status.textContent = ''; if (helper.open) drawHelper(); });
 addEventListener('appinstalled', () => {
   offer = null;
-  status.textContent = 'Dayweave is installed. Open it from your home screen.';
-  if (android) openHelper('installed');
+  if (android) watchInstall();
+  else status.textContent = 'Dayweave is installed. Open it from your home screen.';
   // Saves the app for offline use straight away.
   navigator.serviceWorker?.register('../sw.js').catch(() => {});
 });
@@ -203,11 +225,11 @@ async function install() {
     offer = null; // Chrome lets each offer be used once
     o.prompt();
     const { outcome } = await o.userChoice, yes = outcome === 'accepted';
-    status.textContent = yes ? 'Installing. Dayweave will appear on your home screen.' : 'Not installed. You can still do it from the ⋮ menu in Chrome.';
-    if (android) return state === 'installed' ? undefined : openHelper(yes ? 'installing' : 'declined');
-    if (yes) return;
+    if (yes) return watchInstall();
+    status.textContent = 'Not installed. You can still do it from the ⋮ menu in Chrome.';
+    if (android) return openHelper('declined');
   } else if (android && inChrome) {
-    return openHelper('waiting');
+    return openHelper(['installing', 'installed', 'missing'].includes(state) ? state : 'waiting');
   } else if (!status.textContent) {
     status.textContent = 'Open this page on your phone to install it.';
   }
